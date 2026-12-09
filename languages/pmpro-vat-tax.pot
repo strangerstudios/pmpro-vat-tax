@@ -2,40 +2,40 @@
 # This file is distributed under the same license as the Paid Memberships Pro - VAT Tax plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Paid Memberships Pro - VAT Tax 0.8.7\n"
-"Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
-"Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
-"Language-Team: Paid Memberships Pro <info@paidmembershipspro.com>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-18T20:00:37+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Paid Memberships Pro <info@paidmembershipspro.com>\n"
+"Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-09T16:03:24+00:00\n"
+"Project-Id-Version: Paid Memberships Pro - VAT Tax 0.8.8\n"
+"Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
 "X-Domain: pmpro-vat-tax\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: pmpro-vat-tax.php
+#: pmpro-vat-tax.php:3
 msgid "Paid Memberships Pro - VAT Tax"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: pmpro-vat-tax.php
+#: pmpro-vat-tax.php:4
 msgid "https://www.paidmembershipspro.com/add-ons/vat-tax/"
 msgstr ""
 
 #. Description of the plugin
-#: pmpro-vat-tax.php
+#: pmpro-vat-tax.php:5
 msgid "Calculate VAT tax at checkout and allow customers with a VAT Number lookup for VAT tax exemptions in EU countries."
 msgstr ""
 
 #. Author of the plugin
-#: pmpro-vat-tax.php
+#: pmpro-vat-tax.php:7
 msgid "Paid Memberships Pro"
 msgstr ""
 
 #. Author URI of the plugin
-#: pmpro-vat-tax.php
+#: pmpro-vat-tax.php:8
 msgid "https://www.paidmembershipspro.com"
 msgstr ""
 
@@ -160,107 +160,107 @@ msgid "United Kingdom"
 msgstr ""
 
 #: pmpro-vat-tax.php:172
-msgid "VAT number was verifed"
+msgid "VAT number was verified"
 msgstr ""
 
 #: pmpro-vat-tax.php:173
-#: pmpro-vat-tax.php:425
-msgid "VAT number was not verifed. Please try again."
+#: pmpro-vat-tax.php:444
+msgid "VAT number was not verified. Please try again."
 msgstr ""
 
-#: pmpro-vat-tax.php:252
+#: pmpro-vat-tax.php:266
 msgid "VAT may be charged based on your country of residence."
 msgstr ""
 
-#: pmpro-vat-tax.php:294
+#: pmpro-vat-tax.php:313
 msgid "VAT Information"
 msgstr ""
 
-#: pmpro-vat-tax.php:298
+#: pmpro-vat-tax.php:317
 msgid "Country of Residence"
 msgstr ""
 
-#: pmpro-vat-tax.php:307
+#: pmpro-vat-tax.php:326
 msgid "Please confirm your country of residence for VAT."
 msgstr ""
 
-#: pmpro-vat-tax.php:315
+#: pmpro-vat-tax.php:334
 msgid "I have a VAT number"
 msgstr ""
 
-#: pmpro-vat-tax.php:318
-#: pmpro-vat-tax.php:327
+#: pmpro-vat-tax.php:337
+#: pmpro-vat-tax.php:346
 msgid "VAT Number"
 msgstr ""
 
-#: pmpro-vat-tax.php:321
+#: pmpro-vat-tax.php:340
 msgid "Apply"
 msgstr ""
 
-#: pmpro-vat-tax.php:408
+#: pmpro-vat-tax.php:427
 msgid "You must select a country for us to determine the VAT tax."
 msgstr ""
 
-#: pmpro-vat-tax.php:412
+#: pmpro-vat-tax.php:431
 msgid "VAT number was not entered."
 msgstr ""
 
-#: pmpro-vat-tax.php:431
+#: pmpro-vat-tax.php:450
 msgid "Billing country and country self identification must match"
 msgstr ""
 
-#: pmpro-vat-tax.php:521
+#: pmpro-vat-tax.php:545
 msgid "View Documentation"
 msgstr ""
 
-#: pmpro-vat-tax.php:521
+#: pmpro-vat-tax.php:545
 msgid "Docs"
 msgstr ""
 
-#: pmpro-vat-tax.php:522
+#: pmpro-vat-tax.php:546
 msgid "Visit Customer Support Forum"
 msgstr ""
 
-#: pmpro-vat-tax.php:522
+#: pmpro-vat-tax.php:546
 msgid "Support"
 msgstr ""
 
-#: pmpro-vat-tax.php:550
-#: pmpro-vat-tax.php:597
+#: pmpro-vat-tax.php:574
+#: pmpro-vat-tax.php:621
 msgid "VAT Seller Country"
 msgstr ""
 
-#: pmpro-vat-tax.php:556
-#: pmpro-vat-tax.php:603
+#: pmpro-vat-tax.php:580
+#: pmpro-vat-tax.php:627
 msgid "Seller Country"
 msgstr ""
 
 #. translators: %s: VAT Number
-#: pmpro-vat-tax.php:777
+#: pmpro-vat-tax.php:806
 #, php-format
 msgid "VAT Number: %s"
 msgstr ""
 
 #. translators: %s: VAT Country
-#: pmpro-vat-tax.php:781
+#: pmpro-vat-tax.php:810
 #, php-format
 msgid "VAT Country: %s"
 msgstr ""
 
-#. translators: %s: VAT Rate
-#: pmpro-vat-tax.php:785
+#. translators: %s: VAT rate as a number, e.g. 20
+#: pmpro-vat-tax.php:816
 #, php-format
-msgid "VAT Rate: %s"
+msgid "VAT Rate: %s%%"
 msgstr ""
 
-#: pmpro-vat-tax.php:809
+#: pmpro-vat-tax.php:840
 msgid "VAT Number: "
 msgstr ""
 
-#: pmpro-vat-tax.php:812
+#: pmpro-vat-tax.php:843
 msgid "VAT Country: "
 msgstr ""
 
-#: pmpro-vat-tax.php:815
+#: pmpro-vat-tax.php:846
 msgid "VAT Tax Rate: "
 msgstr ""
