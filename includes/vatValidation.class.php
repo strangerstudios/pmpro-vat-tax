@@ -35,7 +35,7 @@ class vatValidation
 		$this->_valid = false;
 		$this->_data = array();
 
-		// The SOAP client couldn't be created, e.g. VIES was unreachable.
+		// The SOAP client couldn't be created, e.g. VIES was unreachable or the PHP SOAP extension is missing.
 		if ( empty( $this->_client ) ) {
 			$this->_failed = true;
 			return false;
