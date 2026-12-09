@@ -244,6 +244,20 @@ function pmprovat_verify_vat_number($country, $vat_number)
 }
 
 /**
+ * Check whether the VAT number from checkout should be ignored.
+ * It is ignored when the "I have a VAT number" box wasn't checked or the customer is in the seller's country.
+ *
+ * @since TBD
+ *
+ * @param string $country The customer's country code.
+ * @return bool True if the VAT number should be ignored.
+ */
+function pmprovat_ignore_vat_number( $country ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only: only checks whether the box was checked.
+	return empty( $_REQUEST['show_vat'] ) || ( $country === get_option( 'pmprovt_seller_country' ) && apply_filters( 'pmprovat_hide_vat_if_same_country', true ) );
+}
+
+/**
  * Show VAT tax info below level cost text.
  */
 function pmprovat_pmpro_level_cost_text($cost, $level)
@@ -284,6 +298,11 @@ function pmprovat_pmpro_checkout_boxes() {
 		$vat_number = sanitize_text_field( wp_unslash( $_REQUEST['vat_number'] ) );
 	} else {
 		$vat_number = "";
+	}
+
+	// On the review page, don't show a VAT number that won't be used.
+	if ( $pmpro_review && pmprovat_ignore_vat_number( ! empty( $_REQUEST['bcountry'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['bcountry'] ) ) : $eucountry ) ) {
+		$vat_number = '';
 	}
 	// phpcs:enable WordPress.Security.NonceVerification.Recommended
 ?>
@@ -421,7 +440,7 @@ function pmprovat_check_vat_fields_submission($value)
 	//they checked to box for VAT Number and entered the number but didn't
 	//actually hit "Apply". If it verifies, go through with checkout
 	//otherwise, assume they made a mistake and stop the checkout
-	} elseif($show_vat && !pmprovat_verify_vat_number($eucountry, $vat_number)) {
+	} elseif($show_vat && ! pmprovat_ignore_vat_number( ! empty( $bcountry ) ? $bcountry : $eucountry ) && !pmprovat_verify_vat_number($eucountry, $vat_number)) {
 		$pmpro_msg = __( "VAT number was not verifed. Please try again.",  'pmpro-vat-tax' );
 		$pmpro_msgt = "pmpro_error";
 		$value = false;
@@ -467,6 +486,11 @@ function pmprovat_pmpro_tax($tax, $values, $order)
 		$bstate = sanitize_text_field( wp_unslash( $_REQUEST['bstate'] ) );
 	else
 		$bstate = '';
+
+	// Ignore the VAT number if the "I have a VAT number" box wasn't checked or the customer is in the seller's country.
+	if ( pmprovat_ignore_vat_number( $eucountry ) ) {
+		$vat_number = '';
+	}
 
 	$vat_rate = 0;	//default to 0
 
@@ -678,6 +702,11 @@ function pmprovat_pmpro_added_order($order)
 		//if country is not in EU, blank it out
 		if(!empty($eucountry) && ($eucountry == 'NOTEU' || !array_key_exists($eucountry, $pmpro_european_union)))
 			$eucountry = "";
+
+		// Ignore the VAT number if the "I have a VAT number" box wasn't checked or the customer is in the seller's country.
+		if ( pmprovat_ignore_vat_number( $eucountry ) ) {
+			$vat_number = '';
+		}
 		
 		if(!empty($_REQUEST['bstate']))
 			$bstate = sanitize_text_field( wp_unslash( $_REQUEST['bstate'] ) );
