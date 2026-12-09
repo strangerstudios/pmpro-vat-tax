@@ -792,7 +792,7 @@ function pmprovat_tax_rate_for_orders_csv($order) {
  * @return array $pmpro_order_single_meta Array of order meta.
  */
 function pmprovat_pmpro_order_single_meta( $pmpro_order_single_meta, $pmpro_invoice ) {
-	global $pmpro_european_union;
+	global $pmpro_european_union, $wp_locale;
 
 	$vat_number	= pmpro_getMatches("/{EU_VAT_NUMBER:([^}]*)}/", $pmpro_invoice->notes, true);
 	$vat_country	= pmpro_getMatches("/{EU_VAT_COUNTRY:([^}]*)}/", $pmpro_invoice->notes, true);
@@ -810,8 +810,10 @@ function pmprovat_pmpro_order_single_meta( $pmpro_order_single_meta, $pmpro_invo
 	$vat_information .= ! empty( $vat_country ) && array_key_exists( pmprovat_vat2iso( $vat_country ), $pmpro_european_union ) ? '<br />' . sprintf( esc_html__( 'VAT Country: %s', 'pmpro-vat-tax' ), esc_html( pmprovat_iso2vat( $vat_country ) ) ) : '';
 
 	// Add VAT rate to the Bill to section.
-	/* translators: %s: VAT Rate */
-	$vat_information .= ! empty( $vat_tax_rate ) ? '<br />' . sprintf( esc_html__( 'VAT Rate: %s', 'pmpro-vat-tax' ), esc_html( $vat_tax_rate ) ) : '';
+	// Use the site's decimal separator, e.g. 25,5 on a Finnish site.
+	$vat_rate_display = str_replace( '.', $wp_locale->number_format['decimal_point'], (string) round( (float) $vat_tax_rate * 100, 2 ) );
+	/* translators: %s: VAT rate as a number, e.g. 20 */
+	$vat_information .= ! empty( $vat_tax_rate ) ? '<br />' . sprintf( esc_html__( 'VAT Rate: %s%%', 'pmpro-vat-tax' ), esc_html( $vat_rate_display ) ) : '';
 
 	// Add VAT information to the Bill to section.
 	$pmpro_order_single_meta['bill_to']['value'] .= $vat_information;
@@ -841,7 +843,7 @@ function pmprovat_pmpro_invoice_bullets_bottom( $pmpro_invoice ) {
 		?><li><strong><?php esc_html_e('VAT Country: ', 'pmpro-vat-tax');?></strong><?php echo esc_html( pmprovat_iso2vat($vat_country) );?></li><?php
 	}
 	if(!empty($vat_tax_rate)) {
-		?><li><strong><?php esc_html_e('VAT Tax Rate: ', 'pmpro-vat-tax');?></strong><?php echo esc_html( $vat_tax_rate );?></li><?php
+		?><li><strong><?php esc_html_e('VAT Tax Rate: ', 'pmpro-vat-tax');?></strong><?php echo esc_html( round( (float) $vat_tax_rate * 100, 2 ) . '%' );?></li><?php
 	}
 }
 add_action('pmpro_invoice_bullets_bottom', 'pmprovat_pmpro_invoice_bullets_bottom');
