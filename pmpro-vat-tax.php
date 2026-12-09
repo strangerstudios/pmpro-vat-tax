@@ -3,7 +3,7 @@
 Plugin Name: Paid Memberships Pro - VAT Tax
 Plugin URI: https://www.paidmembershipspro.com/add-ons/vat-tax/
 Description: Calculate VAT tax at checkout and allow customers with a VAT Number lookup for VAT tax exemptions in EU countries.
-Version: 0.8.7
+Version: 0.8.8
 Author: Paid Memberships Pro
 Author URI: https://www.paidmembershipspro.com
 Text Domain: pmpro-vat-tax
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 //uses: https://github.com/herdani/vat-validation/blob/master/vatValidation.class.php
 //For EU VAT number checking.
 
-define( 'PMPRO_VAT_TAX_VERSION', '0.8.7' );
+define( 'PMPRO_VAT_TAX_VERSION', '0.8.8' );
 
 /**
  * Load plugin textdomain.
@@ -247,7 +247,7 @@ function pmprovat_verify_vat_number($country, $vat_number)
  * Check whether the VAT number from checkout should be ignored.
  * It is ignored when the "I have a VAT number" box wasn't checked or the customer is in the seller's country.
  *
- * @since TBD
+ * @since 0.8.8
  *
  * @param string $country The customer's country code.
  * @return bool True if the VAT number should be ignored.

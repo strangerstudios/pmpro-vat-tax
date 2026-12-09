@@ -2,8 +2,8 @@
 Contributors: strangerstudios
 Tags: paid memberships pro, pmpro, tax, vat, eu
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 0.8.7
+Tested up to: 7.2
+Stable tag: 0.8.8
 
 Calculate VAT tax at checkout and allow customers with a VAT Number to avoid the tax.
 
@@ -34,6 +34,12 @@ For immediate help, also post to our premium support site at http://www.paidmemb
 Please visit our premium support site at http://www.paidmembershipspro.com for more documentation and our support forums.
 
 == Changelog ==
+= 0.8.8 - 2026-12-09 =
+* ENHANCEMENT: The VAT rate on orders and invoices is now shown as a localized percentage. #88 (@dparker1005)
+* BUG FIX: The VAT number is now ignored at checkout unless "I have a VAT number" is checked, and ignored for buyers in the Seller Country. Buyers in these cases who were previously charged 0% will now be charged VAT. #86 (@dparker1005)
+* BUG FIX: Fixed a fatal error at checkout when the PHP SOAP extension is not installed. VAT numbers can't be verified in that case. #87 (@dparker1005)
+* BUG FIX: Fixed a typo in the VAT number verification messages. #89 (@dparker1005)
+
 = 0.8.7 - 2026-11-18 =
 * ENHANCEMENT: Updated VAT checkout and settings text to no longer refer only to the EU, since the United Kingdom is also supported. #84 (@dparker1005)
 * BUG FIX: Fixed an issue where a VAT number from an abandoned or failed checkout could be applied to a later checkout. VAT checkout fields are no longer stored in the PHP session, so offsite gateways now require PMPro 2.12.3+ to restore them. #82 (@dparker1005)
