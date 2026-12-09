@@ -17,8 +17,10 @@ class vatValidation
 			$this->_options[$option] = $value;
 		}
 		
+		// Without SOAP the client stays empty and check() returns false instead of a fatal error at checkout.
 		if(!class_exists('SoapClient')) {
-			throw new Exception('The Soap library has to be installed and enabled');
+			$this->trace('Vat Translation Error', 'The Soap library has to be installed and enabled');
+			return;
 		}
 				
 		try {
@@ -33,7 +35,7 @@ class vatValidation
 		$this->_valid = false;
 		$this->_data = array();
 
-		// The SOAP client couldn't be created, e.g. VIES was unreachable.
+		// The SOAP client couldn't be created, e.g. VIES was unreachable or the PHP SOAP extension is missing.
 		if ( empty( $this->_client ) ) {
 			$this->_failed = true;
 			return false;
