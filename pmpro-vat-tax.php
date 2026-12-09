@@ -763,7 +763,7 @@ function pmprovat_tax_rate_for_orders_csv($order) {
  * @return array $pmpro_order_single_meta Array of order meta.
  */
 function pmprovat_pmpro_order_single_meta( $pmpro_order_single_meta, $pmpro_invoice ) {
-	global $pmpro_european_union;
+	global $pmpro_european_union, $wp_locale;
 
 	$vat_number	= pmpro_getMatches("/{EU_VAT_NUMBER:([^}]*)}/", $pmpro_invoice->notes, true);
 	$vat_country	= pmpro_getMatches("/{EU_VAT_COUNTRY:([^}]*)}/", $pmpro_invoice->notes, true);
@@ -781,8 +781,10 @@ function pmprovat_pmpro_order_single_meta( $pmpro_order_single_meta, $pmpro_invo
 	$vat_information .= ! empty( $vat_country ) && array_key_exists( pmprovat_vat2iso( $vat_country ), $pmpro_european_union ) ? '<br />' . sprintf( esc_html__( 'VAT Country: %s', 'pmpro-vat-tax' ), esc_html( pmprovat_iso2vat( $vat_country ) ) ) : '';
 
 	// Add VAT rate to the Bill to section.
-	/* translators: %s: VAT Rate */
-	$vat_information .= ! empty( $vat_tax_rate ) ? '<br />' . sprintf( esc_html__( 'VAT Rate: %s', 'pmpro-vat-tax' ), esc_html( round( (float) $vat_tax_rate * 100, 2 ) . '%' ) ) : '';
+	// Use the site's decimal separator, e.g. 25,5 on a Finnish site.
+	$vat_rate_display = str_replace( '.', $wp_locale->number_format['decimal_point'], (string) round( (float) $vat_tax_rate * 100, 2 ) );
+	/* translators: %s: VAT rate as a number, e.g. 20 */
+	$vat_information .= ! empty( $vat_tax_rate ) ? '<br />' . sprintf( esc_html__( 'VAT Rate: %s%%', 'pmpro-vat-tax' ), esc_html( $vat_rate_display ) ) : '';
 
 	// Add VAT information to the Bill to section.
 	$pmpro_order_single_meta['bill_to']['value'] .= $vat_information;
